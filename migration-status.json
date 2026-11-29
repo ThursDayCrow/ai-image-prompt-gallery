@@ -1,0 +1,11 @@
+{
+  "site": "AI 生图提示词图鉴",
+  "snapshotDate": "2026-11-29",
+  "sourceCommit": "7cedb5d3cf5f2b9b99b3fc7391ba9fb40b9e828a",
+  "works": 2330,
+  "generatedImages": 2330,
+  "internalReferenceCountInPublicDist": 0,
+  "publicRepository": true,
+  "assetStorage": "pending-external-object-storage",
+  "sourceSiteRetained": true
+}
