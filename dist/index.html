@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI 生图档案馆：公开成图、完整提示词、版本关系与受保护的灵感集。">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+  <title>AI 生图档案馆</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="回到首页"><span>生图</span><b>IMAGE<br>ARCHIVE</b></a>
+    <nav><a href="#library">作品库</a><a href="#series">系列</a><a href="#inspiration">灵感集</a><a href="#about">说明</a></nav>
+    <button id="randomWork" class="line-button" type="button">随机打开 ↗</button>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">AI IMAGE ARCHIVE · PUBLIC EDITION</p>
+        <h1>公开成图。<br><em>保留灵感层。</em></h1>
+        <p class="hero-intro">这里汇总真实生成结果、完整提示词和版本关系；灵感图、原图解析与私人备注进入独立的受保护区域。</p>
+        <a class="hero-cta" href="#library">进入作品库 <span>↓</span></a>
+      </div>
+      <div id="heroStage" class="hero-stage" aria-label="近期生图作品"></div>
+      <dl class="hero-stats">
+        <div><dt id="workCount">—</dt><dd>真实成图</dd></div>
+        <div><dt id="seriesCount">—</dt><dd>创作系列</dd></div>
+        <div><dt id="conversationCount">—</dt><dd>已扫描对话</dd></div>
+      </dl>
+    </section>
+    <section id="library" class="library">
+      <header class="section-head">
+        <div><p class="eyebrow">01 / WORK LIBRARY</p><h2>成图与提示词，一一对应</h2></div>
+        <p id="resultSummary">正在读取真实成图…</p>
+      </header>
+      <div class="control-deck">
+        <label class="search"><span>搜索</span><input id="searchInput" type="search" placeholder="角色、服装、场景、镜头或提示词"></label>
+        <label class="sort"><span>排序</span><select id="sortSelect"><option value="recent">最近生成</option><option value="series">系列版本数</option><option value="title">标题</option></select></label>
+        <button id="filterToggle" class="filter-toggle" type="button">筛选标签 <span id="filterCount">0</span></button>
+      </div>
+      <div id="filterPanel" class="filter-panel" hidden></div>
+      <div id="activeFilters" class="active-filters"></div>
+      <div id="gallery" class="gallery" aria-live="polite"></div>
+      <button id="loadMore" class="load-more" type="button">加载更多</button>
+    </section>
+    <section id="series" class="series-section">
+      <header class="section-head inverse">
+        <div><p class="eyebrow">02 / VERSION MAP</p><h2>同一创作，保留它的分支</h2></div>
+        <p>“再来”是新创作；明确修改才是修改版。</p>
+      </header>
+      <div id="seriesRail" class="series-rail"></div>
+    </section>
+    <section id="inspiration" class="protected-section">
+      <header class="section-head">
+        <div><p class="eyebrow">03 / PROTECTED LAYER</p><h2>灵感集不藏在前端</h2></div>
+        <p>授权访客通过短期会话读取私有资料；公开页面不携带灵感集 JSON、原图或私人备注。</p>
+      </header>
+      <div class="protected-gate">
+        <div class="protected-copy"><span class="protected-mark">KEY</span><h3>受保护的灵感集</h3><p>输入访问密钥后，服务端验证并建立 HttpOnly 会话。密钥不会写入 URL 或浏览器存储。</p></div>
+        <form id="inspirationForm" class="key-form"><label for="inspirationKey">访问密钥</label><div><input id="inspirationKey" type="password" autocomplete="off" spellcheck="false" placeholder="仅输入密钥"><button type="submit">验证并进入</button></div><p id="inspirationStatus" role="status">当前公开层不包含灵感集内容。</p></form>
+      </div>
+      <div id="inspirationResults" class="inspiration-results" hidden></div>
+    </section>
+    <section id="about" class="about">
+      <p class="eyebrow">04 / SOURCE RULES</p>
+      <div><h2>只展示真实成图，<br>不拿参考图冒充。</h2><p id="evidenceNote"></p></div>
+      <dl><div><dt>成图</dt><dd>ChatGPT 原生对话内的实际生成图片</dd></div><div><dt>提示词</dt><dd>优先使用原生执行提示词；短指令继承最近完整上下文</dd></div><div><dt>未知</dt><dd>原生记录确实没有文字时明确标注，不补写</dd></div></dl>
+    </section>
+  </main>
+  <footer><div class="brand"><span>生图</span><b>PROMPT<br>ATLAS</b></div><p>AI 生图作品与可复制提示词档案。</p><a href="#top">回到顶部 ↑</a></footer>
+  <div id="detail" class="detail" aria-hidden="true">
+    <button class="detail-backdrop" type="button" data-close aria-label="关闭详情"></button>
+    <article class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="close" type="button" data-close aria-label="关闭">×</button>
+      <div id="detailContent"></div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

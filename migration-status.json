@@ -1,14 +1,21 @@
 {
-  "site": "AI 生图提示词图鉴",
+  "site": "AI 生图档案馆（公开层）",
   "snapshotDate": "2026-11-29",
-  "siteVersion": 7,
-  "sourceCommit": "4223604e3a41d07d62621d3a0625c424be3c9fa4",
+  "architecture": "public archive plus server-authenticated protected inspiration layer",
+  "sourceCommit": "c505aff660dd768edbc82cace6040ce9d01b5730",
   "sourceConversations": 1292,
   "series": 987,
   "works": 2647,
   "generatedImages": 2647,
   "internalReferenceCountInPublicDist": 0,
   "publicRepository": true,
-  "assetStorage": "Sites production archive; full batch backup in private Google Drive",
-  "sourceSiteRetained": true
+  "assetStorage": "repository public layer; private inspiration assets belong in R2; full batch backup in private Google Drive",
+  "protectedLayer": {
+    "enabledInCode": true,
+    "storage": "private R2 bucket",
+    "auth": "short-lived HttpOnly session cookie",
+    "publicBundleContainsPrivateData": false
+  },
+  "sourceSiteRetained": false,
+  "chatgptSitesRole": "rollback-only"
 }

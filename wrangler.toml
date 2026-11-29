@@ -1,0 +1,7 @@
+name = "ai-image-archive"
+compatibility_date = "2026-11-29"
+pages_build_output_dir = "dist"
+
+[[r2_buckets]]
+binding = "INSPIRATION_BUCKET"
+bucket_name = "ai-image-archive-inspiration"
