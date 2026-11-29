@@ -18,4 +18,5 @@
 公开层可以用 GitHub Pages 的 workflow 发布 `dist/`。若要同时启用受保护层，应使用 Cloudflare Pages/Workers，并绑定 `INSPIRATION_BUCKET` R2 桶，再配置运行时密钥。
 
 GitHub Pages 只承载公开层；它不会执行 `functions/` 中的服务端鉴权代码。
+当前公开地址因此只展示公开成图与提示词；制作人入口和访客密钥接口需在 Cloudflare Pages/Workers 运行时启用后才会生效。
 
