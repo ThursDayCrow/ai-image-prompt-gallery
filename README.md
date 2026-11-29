@@ -9,7 +9,9 @@
 - 私有 R2：保存灵感集 JSON、原始灵感图、解析内容和私人备注；仓库不保存访问密钥或私有素材。
 - `Google Drive`：保存完整原始备份，不作为公开页面的数据源。
 
-访问密钥通过 `INSPIRATION_KEYS` 运行时变量配置；会话由 `INSPIRATION_SESSION_SECRET` 签名，并使用短期 HttpOnly Cookie。密钥不放在前端、URL、GitHub 或 `localStorage`。
+访问密钥通过 `INSPIRATION_KEYS` 运行时变量配置；访客记录应包含 `id`、`hash`、`role: "visitor"`、`scope: "reader"` 和必填的 `expiresAt`，也可用 `revoked: true` 立即撤销。访客密钥应由建设人端随机生成，不放在前端、URL、GitHub 或 `localStorage`。会话由 `INSPIRATION_SESSION_SECRET` 签名，并使用不超过密钥剩余有效期的短期 HttpOnly Cookie。
+
+建设人不使用访客密钥。建设人入口必须由独立身份验证保护（例如 Cloudflare Access + 所有者白名单），产生 `role: "owner"` 的独立会话；公开页面不能把建设人与普通访客混用，也不能通过前端隐藏按钮实现所有者权限。
 
 ## 发布
 

@@ -1,4 +1,5 @@
 const state = { data: null, details: null, detailsPromise: null, query: '', filters: new Map(), sort: 'recent', shown: 36 };
+const PUBLIC_ASSET_VERSION = 'hq-2026-11-29';
 const $ = (selector, root = document) => root.querySelector(selector);
 
 function el(tag, attrs = {}, children = []) {
@@ -42,7 +43,11 @@ async function hydrateWork(work) {
 
 const relationLabel = (relation) => relation === 'edit' ? '修改版' : relation === 'new_creation' ? '新创作' : '初始创作';
 const promptSourceLabel = (source) => ({ execution: '原生执行提示词', user: '用户完整提示词', context: '对话上下文完整提示词', unknown: '提示词未知' }[source] || '对话提示词');
-function artImage(work, eager = false) { return el('img', { src: work.image, alt: work.title, loading: eager ? 'eager' : 'lazy', width: work.width, height: work.height }); }
+function publicAssetUrl(path) {
+  if (typeof path !== 'string' || path.startsWith('/api/')) return path;
+  return `${path}${path.includes('?') ? '&' : '?'}v=${PUBLIC_ASSET_VERSION}`;
+}
+function artImage(work, eager = false) { return el('img', { src: publicAssetUrl(work.image), alt: work.title, loading: eager ? 'eager' : 'lazy', width: work.width, height: work.height }); }
 function activeFilterCount() { return [...state.filters.values()].reduce((sum, set) => sum + set.size, 0); }
 
 function toggleFilter(group, label) {
@@ -153,7 +158,7 @@ function renderHero() {
 function renderSeries() {
   $('#seriesRail').replaceChildren(...state.data.series.slice(0, 18).map((series, index) => el('button', { type: 'button', onClick: () => {
     state.query = series.title; $('#searchInput').value = series.title; state.shown = 36; renderGallery(); document.querySelector('#library').scrollIntoView({ behavior: 'smooth' });
-  } }, [el('span', { class: 'series-number', text: String(index + 1).padStart(2, '0') }), el('img', { src: series.cover, alt: '', loading: 'lazy' }), el('div', {}, [el('h3', { text: series.title }), el('p', { text: `${series.count} 张关联成图` }), el('span', { text: series.tags.slice(0, 3).join(' · ') })])])));
+  } }, [el('span', { class: 'series-number', text: String(index + 1).padStart(2, '0') }), el('img', { src: publicAssetUrl(series.cover), alt: '', loading: 'lazy' }), el('div', {}, [el('h3', { text: series.title }), el('p', { text: `${series.count} 张关联成图` }), el('span', { text: series.tags.slice(0, 3).join(' · ') })])])));
 }
 
 function renderInspiration(items = []) {

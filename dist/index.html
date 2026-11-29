@@ -59,8 +59,8 @@
         <p>授权访客通过短期会话读取私有资料；公开页面不携带灵感集 JSON、原图或私人备注。</p>
       </header>
       <div class="protected-gate">
-        <div class="protected-copy"><span class="protected-mark">KEY</span><h3>受保护的灵感集</h3><p>输入访问密钥后，服务端验证并建立 HttpOnly 会话。密钥不会写入 URL 或浏览器存储。</p></div>
-        <form id="inspirationForm" class="key-form"><label for="inspirationKey">访问密钥</label><div><input id="inspirationKey" type="password" autocomplete="off" spellcheck="false" placeholder="仅输入密钥"><button type="submit">验证并进入</button></div><p id="inspirationStatus" role="status">当前公开层不包含灵感集内容。</p></form>
+        <div class="protected-copy"><span class="protected-mark">KEY</span><h3>授权访客灵感集</h3><p>访客密钥由建设人随机发放，带有效期并可撤销。建设人使用独立所有者入口，不在此输入访客密钥。</p></div>
+        <form id="inspirationForm" class="key-form"><label for="inspirationKey">访客访问密钥</label><div><input id="inspirationKey" type="password" autocomplete="off" spellcheck="false" placeholder="临时访客密钥"><button type="submit">验证并进入</button></div><p id="inspirationStatus" role="status">当前公开层不包含灵感集内容；建设人不使用访客密钥。</p></form>
       </div>
       <div id="inspirationResults" class="inspiration-results" hidden></div>
     </section>
