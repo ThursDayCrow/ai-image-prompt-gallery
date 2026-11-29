@@ -64,6 +64,14 @@ async function issueSession(key, env) {
   return { value: `${payload}.${signature}`, maxAge: Math.max(1, Math.min(SESSION_TTL_SECONDS, keyExp - now)) };
 }
 
+async function issueOwnerSession(email, env) {
+  if (!env.INSPIRATION_SESSION_SECRET) return null;
+  const now = Math.floor(Date.now() / 1000);
+  const payload = base64url(new TextEncoder().encode(JSON.stringify({ role: 'owner', email, iat: now, exp: now + SESSION_TTL_SECONDS })));
+  const signature = await sign(payload, env.INSPIRATION_SESSION_SECRET);
+  return { value: `${payload}.${signature}`, maxAge: SESSION_TTL_SECONDS };
+}
+
 async function readSession(request, env) {
   const token = parseCookie(request);
   if (!token || !env.INSPIRATION_SESSION_SECRET) return null;
@@ -89,4 +97,5 @@ function clearSessionCookie() {
   return `${COOKIE_NAME}=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Lax`;
 }
 
-export { clearSessionCookie, issueSession, readSession, sessionCookie };
+export { clearSessionCookie, issueOwnerSession, issueSession, readSession, sessionCookie };
+
