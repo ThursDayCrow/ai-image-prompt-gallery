@@ -15,6 +15,8 @@
 .key-form input { min-width: 0; flex: 1; padding: .9rem 1rem; border: 1px solid rgba(23,23,23,.25); background: rgba(255,255,255,.75); color: #171717; }
 .key-form button { padding: .9rem 1.1rem; border: 0; background: #171717; color: #fff; cursor: pointer; }
 .key-form button:hover { background: #6b5b45; }
+.owner-entry { display: inline-flex; margin-top: 1.25rem; padding-bottom: .25rem; border-bottom: 1px solid currentColor; font: 600 .78rem/1.4 var(--mono, monospace); color: #171717; }
+.owner-entry:hover { color: #6b5b45; }
 .inspiration-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1100px; margin: 1rem auto 0; }
 .inspiration-card { border: 1px solid rgba(23,23,23,.14); background: rgba(255,255,255,.58); }
 .inspiration-visual { aspect-ratio: 4 / 3; overflow: hidden; background: #ded9d0; }
@@ -24,3 +26,4 @@
 .inspiration-copy details { margin-top: .8rem; font-size: .88rem; }
 .inspiration-copy summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 760px) { .protected-gate { grid-template-columns: 1fr; gap: 1.5rem; } .key-form > div { flex-direction: column; } .inspiration-results { grid-template-columns: 1fr; } }
+
