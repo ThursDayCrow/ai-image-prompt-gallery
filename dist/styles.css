@@ -92,6 +92,7 @@ html[data-theme="day"] .protected-section { background: linear-gradient(135deg, 
 html[data-theme="day"] .protected-gate { border-color: #9aa898; background: rgba(255,255,255,.62); }
 html:not([data-theme="day"]) .hero { background: radial-gradient(circle at 78% 18%, #17284b 0, #0b101b 44%, #080b12 100%); }
 html:not([data-theme="day"]) .hero h1 em { color: #d8f25b; }
+html:not([data-theme="day"]) .series-section { background: linear-gradient(120deg, #182b78 0%, #1f477b 52%, #202b56 100%); }
 html:not([data-theme="day"]) .library { background: #0f1625; }
 html:not([data-theme="day"]) .control-deck { background: rgba(15,22,37,.96); border-color: #52617a; }
 html:not([data-theme="day"]) .control-deck label { border-right-color: #344158; }
