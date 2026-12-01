@@ -231,7 +231,7 @@ async function init() {
   $('#loadMore').addEventListener('click', () => { state.shown += 36; renderGallery(); });
   $('#randomWork').addEventListener('click', () => { const list = filteredWorks(); if (list.length) openDetail(list[Math.floor(Math.random() * list.length)]); });
   $('#themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'day' ? 'night' : 'day'));
-  $('#inspirationForm').addEventListener('submit', unlockInspiration);
+  const inspirationForm = $('#inspirationForm'); if (inspirationForm) inspirationForm.addEventListener('submit', unlockInspiration);
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDetail));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDetail(); });
   if (location.hash.startsWith('#work=')) { const id = decodeURIComponent(location.hash.slice(6)); const work = state.data.works.find((item) => item.id === id); if (work) openDetail(work, false); }
