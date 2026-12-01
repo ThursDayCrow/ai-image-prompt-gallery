@@ -26,4 +26,50 @@
 .inspiration-copy details { margin-top: .8rem; font-size: .88rem; }
 .inspiration-copy summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 760px) { .protected-gate { grid-template-columns: 1fr; gap: 1.5rem; } .key-form > div { flex-direction: column; } .inspiration-results { grid-template-columns: 1fr; } }
+.topbar-actions { display: flex; align-items: center; gap: 22px; }
+.theme-toggle { font-size: 12px; }
+html[data-theme="day"] body { background: #f5f2ea; color: #17151e; }
+html[data-theme="day"] .topbar { background: rgba(245,242,234,.9); border-bottom-color: rgba(23,21,30,.16); color: #17151e; }
+html[data-theme="day"] .topbar nav a { color: #716d66; }
+html[data-theme="day"] .topbar nav a:hover { color: #17151e; }
+html[data-theme="day"] .brand span { border-color: #17151e; }
+html[data-theme="day"] .hero { background: #f5f2ea; }
+html[data-theme="day"] .hero h1 em { color: #527c35; }
+html[data-theme="day"] .hero-intro { color: #625e58; }
+html[data-theme="day"] .hero-stats { border-top-color: rgba(23,21,30,.16); }
+html[data-theme="day"] .hero-stats dd { color: #716d66; }
+html[data-theme="day"] .series-section { background: #5362bf; }
+html[data-theme="day"] .about { background: #f5f2ea; color: #17151e; }
+html[data-theme="day"] .about > div p { color: #716d66; }
+html[data-theme="day"] .about dl div { border-top-color: rgba(23,21,30,.16); }
+html[data-theme="day"] footer { border-top-color: rgba(23,21,30,.16); color: #716d66; }
+html[data-theme="day"] footer .brand { color: #17151e; }
+html[data-theme="day"] .detail-sheet { background: #fffdf8; color: #17151e; border-color: rgba(23,21,30,.18); }
+html[data-theme="day"] .detail-copy .series-name { color: #716d66; }
+html[data-theme="day"] .detail-tags span { border-color: rgba(23,21,30,.18); }
+html[data-theme="day"] .prompt-panel header { background: #f1eee6; border-bottom-color: rgba(23,21,30,.15); }
+html[data-theme="day"] .prompt-panel pre { color: #302d35; }
+html[data-theme="day"] .version-rail button { background: #e9e5dc; color: #17151e; }
+html[data-theme="day"] .protected-section { background: #eef1ea; color: #171717; }
+html[data-theme="day"] .owner-entry { color: #171717; }
+html:not([data-theme="day"]) .library { background: #111018; color: #f0eee7; }
+html:not([data-theme="day"]) .section-head > p { color: #aaa69d; }
+html:not([data-theme="day"]) .control-deck { background: rgba(17,16,24,.94); border-color: rgba(240,238,231,.2); }
+html:not([data-theme="day"]) .control-deck label { border-right-color: rgba(240,238,231,.2); }
+html:not([data-theme="day"]) .control-deck input, html:not([data-theme="day"]) .control-deck select { color: #f0eee7; }
+html:not([data-theme="day"]) .filter-panel { background: #2a2732; border-color: #2a2732; }
+html:not([data-theme="day"]) .filter-group { background: #201e27; }
+html:not([data-theme="day"]) .filter-group button, html:not([data-theme="day"]) .active-filters button { border-color: #4d4855; color: #f0eee7; }
+html:not([data-theme="day"]) .filter-group button small { color: #aaa69d; }
+html:not([data-theme="day"]) .work-visual { background: #24212b; }
+html:not([data-theme="day"]) .work-index { background: #f0eee7; color: #0d0c12; }
+html:not([data-theme="day"]) .work-copy .meta, html:not([data-theme="day"]) .tag-line span { color: #aaa69d; }
+html:not([data-theme="day"]) .work-actions { border-top-color: rgba(240,238,231,.18); }
+html:not([data-theme="day"]) .load-more { border-color: #f0eee7; color: #f0eee7; }
+html:not([data-theme="day"]) .protected-section { background: #17151e; color: #f0eee7; }
+html:not([data-theme="day"]) .protected-copy p, html:not([data-theme="day"]) .key-form label, html:not([data-theme="day"]) #inspirationStatus { color: #aaa69d; }
+html:not([data-theme="day"]) .key-form input { border-color: rgba(240,238,231,.28); background: #24212b; color: #f0eee7; }
+html:not([data-theme="day"]) .key-form button { background: #f0eee7; color: #0d0c12; }
+html:not([data-theme="day"]) .owner-entry { color: #f0eee7; }
+@media (max-width: 700px) { .topbar-actions { gap: 12px; } .theme-toggle { font-size: 11px; } }
 
