@@ -17,6 +17,8 @@
 .key-form button:hover { background: #6b5b45; }
 .owner-entry { display: inline-flex; margin-top: 1.25rem; padding-bottom: .25rem; border-bottom: 1px solid currentColor; font: 600 .78rem/1.4 var(--mono, monospace); color: #171717; }
 .owner-entry:hover { color: #6b5b45; }
+.private-note { align-self: center; padding: 1.25rem 1.4rem; border-left: 3px solid var(--hot); background: rgba(255,255,255,.36); color: var(--muted); }
+.private-note strong { color: var(--ink); }
 .inspiration-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 1100px; margin: 1rem auto 0; }
 .inspiration-card { border: 1px solid rgba(23,23,23,.14); background: rgba(255,255,255,.58); }
 .inspiration-visual { aspect-ratio: 4 / 3; overflow: hidden; background: #ded9d0; }
@@ -90,6 +92,8 @@ html[data-theme="day"] .work-copy .meta, html[data-theme="day"] .tag-line span {
 html[data-theme="day"] .work-actions { border-top-color: #c5cad3; }
 html[data-theme="day"] .protected-section { background: linear-gradient(135deg, #edf5ed 0%, #f7f3eb 100%); }
 html[data-theme="day"] .protected-gate { border-color: #9aa898; background: rgba(255,255,255,.62); }
+html[data-theme="day"] .private-note { background: rgba(255,255,255,.72); color: #596476; }
+html[data-theme="day"] .private-note strong { color: #111827; }
 html:not([data-theme="day"]) .hero { background: radial-gradient(circle at 78% 18%, #17284b 0, #0b101b 44%, #080b12 100%); }
 html:not([data-theme="day"]) .hero h1 em { color: #d8f25b; }
 html:not([data-theme="day"]) .series-section { background: linear-gradient(120deg, #182b78 0%, #1f477b 52%, #202b56 100%); }
@@ -104,6 +108,8 @@ html:not([data-theme="day"]) .work-copy .meta, html:not([data-theme="day"]) .tag
 html:not([data-theme="day"]) .work-actions { border-top-color: #344158; }
 html:not([data-theme="day"]) .protected-section { background: linear-gradient(135deg, #111b30 0%, #0b101b 100%); }
 html:not([data-theme="day"]) .protected-gate { border-color: #52617a; background: rgba(21,30,49,.76); }
+html:not([data-theme="day"]) .private-note { background: rgba(21,30,49,.72); color: #a8b1c2; }
+html:not([data-theme="day"]) .private-note strong { color: #f3efe6; }
 .theme-toggle { color: var(--hot); border-bottom-color: var(--hot); }
 .filter-toggle { background: #3049b8; }
 .relation.new_creation { background: var(--hot); }
