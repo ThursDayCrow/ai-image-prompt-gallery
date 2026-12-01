@@ -1,6 +1,29 @@
 const state = { data: null, details: null, detailsPromise: null, query: '', filters: new Map(), sort: 'recent', shown: 36 };
+const THEME_KEY = 'ai-image-archive-theme';
 const PUBLIC_ASSET_VERSION = 'hq-2026-11-29';
 const $ = (selector, root = document) => root.querySelector(selector);
+
+function preferredTheme() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'day' || saved === 'night') return saved;
+  } catch { }
+  return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'day' : 'night';
+}
+
+function applyTheme(theme, persist = true) {
+  const mode = theme === 'day' ? 'day' : 'night';
+  document.documentElement.dataset.theme = mode;
+  const toggle = $('#themeToggle');
+  if (toggle) {
+    toggle.textContent = mode === 'day' ? '夜晚模式' : '白天模式';
+    toggle.setAttribute('aria-pressed', String(mode === 'day'));
+    toggle.setAttribute('aria-label', mode === 'day' ? '切换到夜晚模式' : '切换到白天模式');
+  }
+  if (persist) {
+    try { localStorage.setItem(THEME_KEY, mode); } catch { }
+  }
+}
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
@@ -199,6 +222,7 @@ async function unlockInspiration(event) {
 
 function debounce(fn, delay = 160) { let timer; return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); }; }
 async function init() {
+  applyTheme(preferredTheme(), false);
   const response = await fetch('data/gallery-index.json', { cache: 'no-cache' }); if (!response.ok) throw new Error('作品索引加载失败'); state.data = await response.json();
   renderHero(); renderFilters(); renderActiveFilters(); renderGallery(); renderSeries();
   $('#searchInput').addEventListener('input', debounce(async (event) => { state.query = event.target.value; state.shown = 36; if (state.query.trim()) await ensureDetails(); renderGallery(); }));
@@ -206,9 +230,11 @@ async function init() {
   $('#filterToggle').addEventListener('click', () => { $('#filterPanel').hidden = !$('#filterPanel').hidden; });
   $('#loadMore').addEventListener('click', () => { state.shown += 36; renderGallery(); });
   $('#randomWork').addEventListener('click', () => { const list = filteredWorks(); if (list.length) openDetail(list[Math.floor(Math.random() * list.length)]); });
+  $('#themeToggle').addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'day' ? 'night' : 'day'));
   $('#inspirationForm').addEventListener('submit', unlockInspiration);
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', closeDetail));
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDetail(); });
   if (location.hash.startsWith('#work=')) { const id = decodeURIComponent(location.hash.slice(6)); const work = state.data.works.find((item) => item.id === id); if (work) openDetail(work, false); }
 }
 init().catch((error) => document.body.replaceChildren(el('main', { class: 'fatal-error' }, [el('h1', { text: '页面加载失败' }), el('p', { text: error.message })])));
+
