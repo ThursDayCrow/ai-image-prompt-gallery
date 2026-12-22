@@ -1,5 +1,10 @@
 # AI 生图档案馆
 
+## GitHub 位置
+
+- 公开提示词图鉴源码仓库：[ThursDayCrow/ai-image-prompt-gallery](https://github.com/ThursDayCrow/ai-image-prompt-gallery)
+- 已发布网站：[thursdaycrow.github.io/ai-image-prompt-gallery](https://thursdaycrow.github.io/ai-image-prompt-gallery/)
+
 这是 AI 生图档案馆的外部发布源：公开层包含真实成图、完整提示词、系列版本关系和筛选标签；灵感集、原图解析与私人备注不进入公开构建包。
 
 ## 数据边界
