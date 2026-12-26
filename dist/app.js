@@ -1,5 +1,7 @@
 const state = {
   data: null,
+  userPrompts: null,
+  userPromptsPromise: null,
   details: null,
   detailsPromise: null,
   query: '',
@@ -9,7 +11,7 @@ const state = {
   modalTrigger: null
 };
 const THEME_KEY = 'ai-image-archive-theme';
-const DATA_VERSION = 'gallery-2026-12-25';
+const DATA_VERSION = 'gallery-2026-12-26';
 const PUBLIC_ASSET_VERSION = DATA_VERSION;
 const $ = (selector, root = document) => root.querySelector(selector);
 const cleanText = (value) => typeof value === 'string' ? value.trim() : '';
@@ -88,7 +90,7 @@ async function copyPrompt(work) {
 
 async function copyEffectivePrompt(work) {
   try {
-    const full = await hydrateWork(work);
+    const full = await hydrateFullWork(work);
     const prompt = cleanText(full.prompt);
     if (!prompt) {
       toast('该作品没有可复制的执行文本');
@@ -104,7 +106,7 @@ async function ensureDetails() {
   if (state.details) return state.details;
   if (!state.detailsPromise) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 60000);
     state.detailsPromise = fetch('data/gallery-details.json?v=' + DATA_VERSION, {
       cache: 'force-cache',
       signal: controller.signal
@@ -125,6 +127,41 @@ async function ensureDetails() {
 }
 
 async function hydrateWork(work) {
+  const prompts = await ensureUserPrompts();
+  return { ...work, userInstruction: prompts[work.id] || '' };
+}
+
+async function ensureUserPrompts() {
+  if (state.userPrompts) return state.userPrompts;
+  if (!state.userPromptsPromise) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 60000);
+    state.userPromptsPromise = fetch('data/gallery-user-prompts.manifest.json?v=' + DATA_VERSION, {
+      cache: 'force-cache',
+      signal: controller.signal
+    }).then((response) => {
+      if (!response.ok) throw new Error('用户提示词加载失败');
+      return response.json();
+    }).then((manifest) => Promise.all(manifest.parts.map((part) => fetch('data/' + part + '?v=' + DATA_VERSION, {
+      cache: 'force-cache',
+      signal: controller.signal
+    }).then((response) => {
+      if (!response.ok) throw new Error('用户提示词分片加载失败');
+      return response.text();
+    }))).then((parts) => JSON.parse(parts.join('')))).then((prompts) => {
+      state.userPrompts = prompts;
+      return prompts;
+    }).finally(() => {
+      clearTimeout(timeout);
+    });
+    state.userPromptsPromise.catch(() => {
+      state.userPromptsPromise = null;
+    });
+  }
+  return state.userPromptsPromise;
+}
+
+async function hydrateFullWork(work) {
   const details = await ensureDetails();
   return { ...work, ...(details[work.id] || {}) };
 }
@@ -202,7 +239,7 @@ function filteredWorks() {
     if (query) {
       const details = state.details?.[work.id] || {};
       const prompt = cleanText(details.prompt);
-      const userInstruction = cleanText(details.userInstruction);
+      const userInstruction = cleanText(state.userPrompts?.[work.id] || details.userInstruction);
       const haystack = (work.title + ' ' + work.seriesTitle + ' ' + work.tags.join(' ') + ' ' + prompt + ' ' + userInstruction).toLocaleLowerCase('zh-CN');
       if (!haystack.includes(query)) return false;
     }
@@ -289,9 +326,32 @@ function renderActiveFilters() {
   $('#activeFilters').replaceChildren(...chips);
 }
 
+async function loadEffectivePrompt(work, summary, button, status, pre) {
+  button.disabled = true;
+  button.textContent = '正在读取实际执行文本…';
+  status.textContent = '';
+  try {
+    const full = await hydrateFullWork(work);
+    const prompt = cleanText(full.prompt);
+    if (!prompt) {
+      status.textContent = '该记录没有可提取的实际执行文本。';
+      button.disabled = false;
+      button.textContent = '重新加载';
+      return;
+    }
+    summary.textContent = promptSourceLabel(full.promptSource) + ' · ' + prompt.length.toLocaleString('zh-CN') + ' 字符';
+    pre.textContent = prompt;
+    pre.hidden = false;
+    button.replaceWith(el('button', { type: 'button', text: '复制实际执行文本', onClick: () => copyEffectivePrompt(work) }));
+  } catch {
+    status.textContent = '执行文本加载失败，请稍后重试。';
+    button.disabled = false;
+    button.textContent = '重新加载';
+  }
+}
+
 function promptPanel(work) {
   const userPrompt = cleanText(work.userInstruction);
-  const effectivePrompt = cleanText(work.prompt);
   const primary = el('section', { class: 'prompt-panel' }, [
     el('header', {}, [
       el('div', {}, [
@@ -311,13 +371,16 @@ function promptPanel(work) {
     class: 'prompt-note',
     text: userPrompt ? '这是本次对话中的原始用户指令；执行文本与上下文单独收纳在下方。' : '该条记录缺少可提取的原始用户指令，公开站不补写。'
   });
-  const effective = effectivePrompt ? el('details', { class: 'effective-prompt' }, [
-    el('summary', { text: promptSourceLabel(work.promptSource) + ' · ' + effectivePrompt.length.toLocaleString('zh-CN') + ' 字符' }),
-    el('div', { class: 'effective-actions' }, [
-      el('button', { type: 'button', text: '复制实际执行文本', onClick: () => copyEffectivePrompt(work) })
-    ]),
-    el('pre', { text: effectivePrompt })
-  ]) : null;
+  const summary = el('summary', { text: '查看实际执行文本（按需加载）' });
+  const status = el('p', { class: 'effective-status' });
+  const button = el('button', { type: 'button', text: '加载实际执行文本' });
+  const pre = el('pre', { hidden: true });
+  button.addEventListener('click', () => loadEffectivePrompt(work, summary, button, status, pre));
+  const effective = el('details', { class: 'effective-prompt' }, [
+    summary,
+    el('div', { class: 'effective-actions' }, [button, status]),
+    pre
+  ]);
   return [primary, note, effective];
 }
 
@@ -440,8 +503,8 @@ function closeMobileMenu() {
   toggle.setAttribute('aria-expanded', 'false');
 }
 
-function prefetchDetails() {
-  const load = () => ensureDetails().then(() => {
+function prefetchUserPrompts() {
+  const load = () => ensureUserPrompts().then(() => {
     if (state.query.trim()) renderGallery();
   }).catch(() => { });
   if (typeof window.requestIdleCallback === 'function') window.requestIdleCallback(load, { timeout: 2500 });
@@ -483,9 +546,9 @@ async function init() {
     state.shown = 36;
     syncUrlState();
     try {
-      if (state.query.trim()) await ensureDetails();
+      if (state.query.trim()) await ensureUserPrompts();
     } catch {
-      toast('完整提示词暂时加载失败，已保留标题与标签搜索');
+      toast('用户提示词暂时加载失败，已保留标题与标签搜索');
     }
     renderGallery();
   }));
@@ -513,7 +576,7 @@ async function init() {
       closeDetail();
     }
   });
-  prefetchDetails();
+  prefetchUserPrompts();
   if (location.hash.startsWith('#work=')) {
     const id = decodeURIComponent(location.hash.slice(6));
     const work = state.data.works.find((item) => item.id === id);
