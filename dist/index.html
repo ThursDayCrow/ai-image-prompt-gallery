@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AI 生图档案馆：公开成图、完整提示词、版本关系与受保护的灵感集。">
-  <meta name="color-scheme" content="dark">
+  <meta name="description" content="AI 生图档案馆：公开成图、用户原始提示词、版本关系与清晰的私密层边界。">
+  <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
   <title>AI 生图档案馆</title>
@@ -13,9 +13,10 @@
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="回到首页"><span>生图</span><b>IMAGE<br>ARCHIVE</b></a>
-    <nav><a href="#library">作品库</a><a href="#series">系列</a><a href="#inspiration">灵感集</a><a href="#about">说明</a></nav>
-    <div class="topbar-actions"><button id="randomWork" class="line-button" type="button">随机打开 ↗</button><button id="themeToggle" class="line-button theme-toggle" type="button" aria-pressed="false">白天模式</button></div>
+    <nav><a href="#library">作品库</a><a href="#series">系列</a><a href="#about">说明</a></nav>
+    <div class="topbar-actions"><button id="menuToggle" class="line-button menu-toggle" type="button" aria-expanded="false" aria-controls="mobileMenu">菜单</button><button id="randomWork" class="line-button" type="button">随机打开 ↗</button><button id="themeToggle" class="line-button theme-toggle" type="button" aria-pressed="false">白天模式</button></div>
   </header>
+  <nav id="mobileMenu" class="mobile-menu" hidden aria-label="移动端导航"><a href="#library">作品库</a><a href="#series">系列</a><a href="#about">说明</a></nav>
   <main id="top">
     <section class="hero">
       <div class="hero-copy">
@@ -28,12 +29,12 @@
       <dl class="hero-stats">
         <div><dt id="workCount">—</dt><dd>真实成图</dd></div>
         <div><dt id="seriesCount">—</dt><dd>创作系列</dd></div>
-        <div><dt id="conversationCount">—</dt><dd>已扫描对话</dd></div>
+        <div><dt id="conversationCount">—</dt><dd>含成图对话</dd></div>
       </dl>
     </section>
     <section id="library" class="library">
       <header class="section-head">
-        <div><p class="eyebrow">01 / WORK LIBRARY</p><h2>成图与提示词，一一对应</h2></div>
+        <div><p class="eyebrow">01 / WORK LIBRARY</p><h2>成图与用户提示词，一一对应</h2></div>
         <p id="resultSummary">正在读取真实成图…</p>
       </header>
       <div class="control-deck">
@@ -53,20 +54,10 @@
       </header>
       <div id="seriesRail" class="series-rail"></div>
     </section>
-    <section id="inspiration" class="protected-section">
-      <header class="section-head">
-        <div><p class="eyebrow">03 / PRIVATE LAYER</p><h2>灵感集已移出公开站</h2></div>
-        <p>公开站只展示真实成图与提示词；原图、全面解析和私人备注留在独立私密档案馆。</p>
-      </header>
-      <div class="protected-gate">
-        <div class="protected-copy"><span class="protected-mark">PRIVATE</span><h3>制作人免密入口</h3><p>这里不再要求制作人输入访客密钥。授权访客密钥只在独立授权入口使用，不会出现在公开作品站。</p><p class="owner-entry" role="status">制作人无需访客密钥。完整档案入口尚未部署。</p></div>
-        <div class="private-note"><strong>公开层边界</strong><br>本页不加载灵感集图片、JSON 或私人备注。公开作品仍保持“提示词 + 真实成图”的分享范围。</div>
-      </div>
-    </section>
     <section id="about" class="about">
-      <p class="eyebrow">04 / SOURCE RULES</p>
+      <p class="eyebrow">03 / SOURCE RULES</p>
       <div><h2>只展示真实成图，<br>不拿参考图冒充。</h2><p id="evidenceNote"></p></div>
-      <dl><div><dt>成图</dt><dd>ChatGPT 原生对话内的实际生成图片</dd></div><div><dt>提示词</dt><dd>优先使用原生执行提示词；短指令继承最近完整上下文</dd></div><div><dt>未知</dt><dd>原生记录确实没有文字时明确标注，不补写</dd></div></dl>
+      <dl><div><dt>成图</dt><dd>ChatGPT 原生对话内的实际生成图片</dd></div><div><dt>用户提示词</dt><dd>默认展示并复制你的原始指令；执行文本单独标注</dd></div><div><dt>私密层</dt><dd>灵感图、原图解析与私人备注不进入公开包</dd></div></dl>
     </section>
   </main>
   <footer><div class="brand"><span>生图</span><b>PROMPT<br>ATLAS</b></div><p>AI 生图作品与可复制提示词档案。</p><a href="#top">回到顶部 ↑</a></footer>
